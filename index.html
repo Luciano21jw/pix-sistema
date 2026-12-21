@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Pix Pro - Vendas</title>
 
+  <!-- PWA -->
   <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUGl4IFBybyIsInNob3J0X25hbWUiOiJQaXggUHJvIiwic3RhcnRfdXJsIjoiaW5kZXguaHRtbCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsImJhY2tncm91bmRfY29sb3IiOiIjMWUxZTFlIiwidGhlbWVfY29sb3IiOiIjMzJiY2FkIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnPjxyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjAnIGZpbGw9JyMzMmJjYWQnLz48dGV4dCB4PSc1MCcgeT0nNjgnIGZvbnQtc2l6ZT0nNTAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+UDwvdGV4dD48L3N2Zz4iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkgbWFzayBhbnlzaXplIn1dfQ==">
   <meta name="theme-color" content="#32bcad">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2332bcad'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='sans-serif'%3EP%3C/text%3E%3C/svg%3E">
 
+  <!-- Google Fonts + Material Icons + html2pdf -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -53,6 +55,7 @@
     ::-webkit-scrollbar-track { background: var(--bg-secondary); }
     ::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 4px; }
 
+    /* ===== TOAST ===== */
     #toast-container {
       position: fixed;
       bottom: 30px;
@@ -100,6 +103,7 @@
       to { opacity: 0; transform: translateY(20px) scale(0.95); }
     }
 
+    /* ===== MODAL ===== */
     #confirmModal {
       display: none;
       position: fixed;
@@ -150,6 +154,7 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+    /* ===== SCOREBOARD ===== */
     .scoreboard {
       background: rgba(50,188,173,0.08);
       backdrop-filter: blur(8px);
@@ -634,8 +639,10 @@
 </head>
 <body>
 
+  <!-- TOAST CONTAINER -->
   <div id="toast-container"></div>
 
+  <!-- MODAL DE CONFIRMAÇÃO -->
   <div id="confirmModal">
     <div class="modal-box">
       <span class="modal-icon">⚠️</span>
@@ -648,19 +655,23 @@
     </div>
   </div>
 
+  <!-- SPLASH SCREEN -->
   <div id="splash-screen">
     <div class="logo">Pix Pro</div>
     <div class="sub">⚡ Vendas inteligentes</div>
   </div>
 
+  <!-- SCOREBOARD -->
   <div class="scoreboard">
     <span class="material-icons-round">trending_up</span>
     Hoje: R$ <span id="totalHoje">0,00</span>
     <span class="badge" id="statusBadge">🔍</span>
   </div>
 
+  <!-- CONTAINER PRINCIPAL -->
   <div class="container">
 
+    <!-- TELA 1: FORMULÁRIO -->
     <div id="step-form">
       <h2><span class="material-icons-round">point_of_sale</span> Nova Venda</h2>
 
@@ -713,7 +724,7 @@
       </div>
 
       <div class="input-group">
-        <label><span class="material-icons-round">description</span> Descrição</label>
+        <label><span class="material-icons-round">deion</span> Descrição</label>
         <input type="text" id="descricao" placeholder="Ex: Produto / Serviço">
       </div>
 
@@ -727,6 +738,7 @@
       </div>
     </div>
 
+    <!-- TELA 2: RESUMO PIX -->
     <div id="step-pix" style="display:none; text-align:center;">
       <span class="material-icons-round" style="color:var(--success); font-size:52px;">check_circle</span>
       <div class="client-name" id="displayCliente"></div>
@@ -788,6 +800,7 @@
     </div>
   </div>
 
+  <!-- BOTÃO INSTALAR PWA -->
   <button id="installBtn">
     <span class="material-icons-round">install_mobile</span> Instalar App
   </button>
@@ -796,7 +809,7 @@
     // ============================================================
     //  CONFIGURAÇÃO
     // ============================================================
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRu9rHKFxlF83484oyTzElBNCgjtgHaUqiJq3bA5uR4CuGEB5ER_yODj9gJoFinpTn/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyH3t63dSlx4t6RueJNCG-glq2dY5LbywHXgU-TbVD_mS7wnIKR0hsQvlp4yHikzKCIpg/exec';
     const DDI = '55';
     const maxTempo = 300;
 
@@ -817,12 +830,16 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       toast.className = `toast ${type}`;
+      
       const icons = { success: 'check_circle', error: 'error', warning: 'warning', info: 'info' };
+      
       toast.innerHTML = `
         <span class="material-icons-round">${icons[type] || 'info'}</span>
         ${message}
       `;
+      
       container.appendChild(toast);
+      
       setTimeout(() => {
         if (toast.parentNode) toast.remove();
       }, duration);
@@ -876,7 +893,7 @@
           document.getElementById('splash-screen').style.display = 'none';
         }, 300);
       }, 300);
-
+      
       document.getElementById('whatsappNumber').value = '11999999999';
       resetDataField();
       carregarProdutos();
@@ -893,18 +910,18 @@
     }
 
     // ============================================================
-    //  CARREGAR PRODUTOS (CORRIGIDO)
+    //  CARREGAR PRODUTOS
     // ============================================================
     function carregarProdutos() {
       const selectAdd = document.getElementById('produtoAdd');
       const selectRemove = document.getElementById('produtoRemove');
-
+      
       selectAdd.innerHTML = '<option value="">⏳ Carregando produtos da planilha...</option>';
       selectRemove.innerHTML = '<option value="">⏳ Carregando...</option>';
 
       const url = getScriptUrl();
       const callbackName = 'produtos_' + Date.now();
-
+      
       const timeoutId = setTimeout(() => {
         delete window[callbackName];
         usarFallbackProdutos();
@@ -913,13 +930,12 @@
 
       window[callbackName] = function(data) {
         clearTimeout(timeoutId);
-        // Valida se é array válido e não é erro
-        if (Array.isArray(data) && data.length > 0 && !data[0]?.erro) {
+        if (data && !data.erro && Array.isArray(data) && data.length > 0) {
           aplicarProdutos(data);
           showToast('✅ Produtos carregados da planilha!', 'success', 2000);
         } else {
           usarFallbackProdutos();
-          showToast('⚠️ Usando lista local de produtos', 'warning', 3000);
+          showToast('⚠️ Erro ao carregar produtos da planilha', 'error', 3000);
         }
         delete window[callbackName];
       };
@@ -946,44 +962,21 @@
       aplicarProdutos(PRODUTOS_FALLBACK);
     }
 
-    // ============================================================
-    //  APLICAR PRODUTOS (CORRIGIDO)
-    // ============================================================
     function aplicarProdutos(data) {
       const selectAdd = document.getElementById('produtoAdd');
       const selectRemove = document.getElementById('produtoRemove');
 
-      // Valida array
-      if (!Array.isArray(data) || data.length === 0) {
-        selectAdd.innerHTML = '<option value="">⚠️ Nenhum produto disponível</option>';
-        selectRemove.innerHTML = '<option value="">⚠️ Nenhum produto disponível</option>';
-        listaProdutosDisponiveis = [];
+      if (!data || data.length === 0) {
+        selectAdd.innerHTML = '<option value="">⚠️ Nenhum produto</option>';
+        selectRemove.innerHTML = '<option value="">⚠️ Nenhum produto</option>';
         return;
       }
 
-      // Filtra itens válidos (nome e valor)
-      const produtosValidos = data.filter(p => {
-        if (!p || typeof p !== 'object') return false;
-        const nome = String(p.nome || '').trim();
-        const valor = String(p.valor || '').trim();
-        if (!nome || nome === 'undefined') return false;
-        if (!valor || valor === 'undefined') return false;
-        const num = parseFloat(valor.replace(',', '.'));
-        return !isNaN(num) && num > 0;
-      });
-
-      if (produtosValidos.length === 0) {
-        selectAdd.innerHTML = '<option value="">⚠️ Nenhum produto válido</option>';
-        selectRemove.innerHTML = '<option value="">⚠️ Nenhum produto válido</option>';
-        listaProdutosDisponiveis = [];
-        return;
-      }
-
-      listaProdutosDisponiveis = produtosValidos;
+      listaProdutosDisponiveis = data;
       selectAdd.innerHTML = '<option value="">Selecione...</option>';
       selectRemove.innerHTML = '<option value="">Selecione...</option>';
 
-      produtosValidos.forEach(p => {
+      data.forEach(p => {
         const optAdd = document.createElement('option');
         optAdd.value = p.nome;
         optAdd.dataset.valor = p.valor;
@@ -1077,30 +1070,17 @@
     }
 
     // ============================================================
-    //  MANIPULAR PRODUTOS (CORRIGIDO)
+    //  MANIPULAR PRODUTOS
     // ============================================================
     function adicionarProduto() {
       const select = document.getElementById('produtoAdd');
-      const nome = String(select.value || '').trim();
-      const opt = select.options[select.selectedIndex];
-      const valorStr = opt ? opt.dataset.valor : null;
-
-      // Validação rigorosa
-      if (!nome || nome === 'undefined') {
+      const nome = select.value;
+      const valorStr = select.options[select.selectedIndex]?.dataset.valor;
+      if (!nome || !valorStr) {
         showToast('Selecione um produto primeiro!', 'warning');
         return;
       }
-      if (!valorStr || valorStr === 'undefined') {
-        showToast('Valor do produto inválido!', 'error');
-        return;
-      }
-
-      const valorUnitario = parseFloat(String(valorStr).replace(',', '.'));
-      if (isNaN(valorUnitario) || valorUnitario <= 0) {
-        showToast('Valor do produto inválido!', 'error');
-        return;
-      }
-
+      const valorUnitario = parseFloat(valorStr.replace(',', '.'));
       const existente = produtosSelecionados.find(p => p.nome === nome);
       if (existente) {
         existente.qtd += 1;
@@ -1113,7 +1093,6 @@
           valorTotal: valorUnitario
         });
       }
-
       atualizarLista();
       atualizarTotal();
       atualizarDropdownRemover();
@@ -1122,8 +1101,8 @@
 
     function removerProduto() {
       const select = document.getElementById('produtoRemove');
-      const nome = String(select.value || '').trim();
-      if (!nome || nome === 'undefined') {
+      const nome = select.value;
+      if (!nome) {
         showToast('Selecione um produto para remover!', 'warning');
         return;
       }
@@ -1168,12 +1147,11 @@
       }
       let html = '';
       produtosSelecionados.forEach(p => {
-        const valorFmt = (Number(p.valorTotal) || 0).toFixed(2).replace('.', ',');
         html += `
           <div class="produto-item">
             <span class="qtd">${p.qtd}x</span>
             <span class="nome">${p.nome}</span>
-            <span class="valor">R$ ${valorFmt}</span>
+            <span class="valor">R$ ${p.valorTotal.toFixed(2).replace('.', ',')}</span>
           </div>
         `;
       });
@@ -1183,10 +1161,7 @@
 
     function calcularTotal() {
       let total = 0;
-      produtosSelecionados.forEach(p => {
-        const v = Number(p.valorTotal);
-        if (!isNaN(v)) total += v;
-      });
+      produtosSelecionados.forEach(p => { total += p.valorTotal; });
       return total.toFixed(2).replace('.', ',');
     }
 
@@ -1196,8 +1171,6 @@
       if (produtosSelecionados.length > 0) {
         const desc = produtosSelecionados.map(p => p.qtd + 'x ' + p.nome).join(', ');
         document.getElementById('descricao').value = desc;
-      } else {
-        document.getElementById('descricao').value = '';
       }
     }
 
@@ -1219,8 +1192,8 @@
         showToast('Adicione pelo menos um produto!', 'warning');
         return;
       }
-      if (dados.valor === "0,00" || dados.valor === "NaN") {
-        showToast('Valor total é inválido!', 'warning');
+      if (dados.valor === "0,00") {
+        showToast('Valor total é zero!', 'warning');
         return;
       }
 
@@ -1324,23 +1297,22 @@
         <thead><tr><th>Qtd</th><th>Produto</th><th>Valor</th></tr></thead>
         <tbody>`;
       produtos.forEach(p => {
-        const valorFmt = (Number(p.valorTotal) || 0).toFixed(2).replace('.', ',');
         html += `
           <tr>
             <td>${p.qtd}x</td>
             <td>${p.nome}</td>
-            <td>R$ ${valorFmt}</td>
+            <td>R$ ${p.valorTotal.toFixed(2).replace('.', ',')}</td>
           </tr>
         `;
       });
       html += `</tbody></table>`;
-      const total = produtos.reduce((acc, p) => acc + (Number(p.valorTotal) || 0), 0);
+      const total = produtos.reduce((acc, p) => acc + p.valorTotal, 0);
       html += `<div class="total-nota">Total: R$ ${total.toFixed(2).replace('.', ',')}</div>`;
       container.innerHTML = html;
     }
 
     // ============================================================
-    //  VERIFICAÇÃO AUTOMÁTICA
+    //  VERIFICAÇÃO AUTOMÁTICA - VERSÃO CORRIGIDA
     // ============================================================
     function iniciarVerificacaoAutomatica() {
       if (timerVerificacao) clearInterval(timerVerificacao);
@@ -1367,10 +1339,10 @@
 
       function executarVerificacao() {
         if (!loopAtivo || vendaConfirmada) return;
-
+        
         const url = getScriptUrl();
         const callbackName = 'verify_' + Date.now();
-
+        
         const timeoutId = setTimeout(() => {
           delete window[callbackName];
           if (loopAtivo && !vendaConfirmada && tempoDecorrido < maxTempo) {
@@ -1380,14 +1352,14 @@
 
         window[callbackName] = function(resultado) {
           clearTimeout(timeoutId);
-
-          if (!loopAtivo || vendaConfirmada) {
-            delete window[callbackName];
-            return;
+          
+          if (!loopAtivo || vendaConfirmada) { 
+            delete window[callbackName]; 
+            return; 
           }
-
+          
           console.log('📡 Resposta da verificação:', resultado);
-
+          
           if (resultado && resultado.success === true && resultado.status === 'CONFIRMADO') {
             confirmarPagamento({
               cliente: resultado.cliente,
@@ -1397,11 +1369,11 @@
             delete window[callbackName];
             return;
           }
-
+          
           if (loopAtivo && !vendaConfirmada && tempoDecorrido < maxTempo) {
             timerVerificacao = setTimeout(executarVerificacao, 5000);
           }
-
+          
           delete window[callbackName];
         };
 
@@ -1429,19 +1401,19 @@
     }
 
     // ============================================================
-    //  CONFIRMAR PAGAMENTO
+    //  CONFIRMAR PAGAMENTO - VERSÃO CORRIGIDA
     // ============================================================
     function confirmarPagamento(resultado) {
       if (vendaConfirmada) return;
-
+      
       console.log('🎉 Pagamento confirmado!', resultado);
-
+      
       vendaConfirmada = true;
       loopAtivo = false;
-
-      if (timerVerificacao) {
-        clearTimeout(timerVerificacao);
-        timerVerificacao = null;
+      
+      if (timerVerificacao) { 
+        clearTimeout(timerVerificacao); 
+        timerVerificacao = null; 
       }
 
       const container = document.getElementById('checkWritingContainer');
@@ -1459,9 +1431,9 @@
       const badge = document.getElementById('statusBadge');
       badge.innerHTML = '✅ PAGO';
       badge.className = 'badge success';
-
+      
       atualizarPlacar();
-
+      
       showToast('🎉 Pagamento confirmado com sucesso!', 'success', 3000);
     }
 
@@ -1474,12 +1446,12 @@
         showToast('Nenhum código Pix encontrado!', 'warning');
         return;
       }
-
+      
       const confirmado = await showConfirm(
         '⚠️ Cancelar Venda',
         'Deseja continuar?'
       );
-
+      
       if (confirmado) {
         executarCancelamento(pixCode);
       }
@@ -1577,8 +1549,7 @@
       if (dados.produtos && dados.produtos.length > 0) {
         msg += `🛒 *Produtos:*\n`;
         dados.produtos.forEach(p => {
-          const valorFmt = (Number(p.valorTotal) || 0).toFixed(2).replace('.', ',');
-          msg += `   ${p.qtd}x ${p.nome} - R$ ${valorFmt}\n`;
+          msg += `   ${p.qtd}x ${p.nome} - R$ ${p.valorTotal.toFixed(2).replace('.', ',')}\n`;
         });
         msg += `\n`;
       }
@@ -1637,23 +1608,20 @@
                 </tr>
               </thead>
               <tbody>
-                ${dados.produtos && dados.produtos.length > 0 ? dados.produtos.map(p => {
-                  const valorFmt = (Number(p.valorTotal) || 0).toFixed(2).replace('.', ',');
-                  return `
-                    <tr>
-                      <td style="padding: 6px 8px; border: 1px solid #ddd;">${p.qtd}x</td>
-                      <td style="padding: 6px 8px; border: 1px solid #ddd;">${p.nome}</td>
-                      <td style="padding: 6px 8px; border: 1px solid #ddd; text-align: right;">R$ ${valorFmt}</td>
-                    </tr>
-                  `;
-                }).join('') : `
+                ${dados.produtos && dados.produtos.length > 0 ? dados.produtos.map(p => `
+                  <tr>
+                    <td style="padding: 6px 8px; border: 1px solid #ddd;">${p.qtd}x</td>
+                    <td style="padding: 6px 8px; border: 1px solid #ddd;">${p.nome}</td>
+                    <td style="padding: 6px 8px; border: 1px solid #ddd; text-align: right;">R$ ${p.valorTotal.toFixed(2).replace('.', ',')}</td>
+                  </tr>
+                `).join('') : `
                   <tr><td colspan="3" style="padding: 8px; text-align: center; color: #999; border: 1px solid #ddd;">Nenhum produto</td></tr>
                 `}
               </tbody>
             </table>
             ${dados.produtos && dados.produtos.length > 0 ? `
               <div style="text-align: right; font-weight: 800; font-size: 18px; padding-top: 8px; margin-top: 8px; border-top: 2px solid #333;">
-                Total: R$ ${dados.produtos.reduce((acc, p) => acc + (Number(p.valorTotal) || 0), 0).toFixed(2).replace('.', ',')}
+                Total: R$ ${dados.produtos.reduce((acc, p) => acc + p.valorTotal, 0).toFixed(2).replace('.', ',')}
               </div>
             ` : ''}
           </div>
@@ -1749,7 +1717,7 @@
       resetDataField();
       atualizarPlacar();
       verificarConfiguracoes();
-
+      
       showToast('🔄 Nova venda iniciada', 'info', 1500);
     }
 
