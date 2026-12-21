@@ -809,7 +809,7 @@
     // ============================================================
     //  CONFIGURAÇÃO
     // ============================================================
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyROyRLWvjFLwmuiH36np-bALSBpGXL2YPr3MLy8ZPQD783gjyyRQoH3nmNMU7qrrFseA/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjX3uLpWfTmY4776NnMhdReSMox6dR8XAAXkmcFsvZH-xcKqc84HEjcA2b8wa0Uyv6/exec';
     const DDI = '55';
     const maxTempo = 300;
 
@@ -1379,7 +1379,7 @@
 
         try {
           const script = document.createElement('script');
-          script.src = url + '?action=verificarPagamento&callback=' + callbackName;
+          script.src = url + '?action=verificarPagamento&paymentId=' + encodeURIComponent(window.paymentIdAtual || '') + '&callback=' + callbackName;
           script.onerror = () => {
             clearTimeout(timeoutId);
             delete window[callbackName];
